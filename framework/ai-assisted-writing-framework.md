@@ -2,7 +2,7 @@
 
 **A Framework for Classification**
 
-*Version 1.4 --- Working Draft*
+*Version 1.5 --- Working Draft*
 
 *Note: Open this document in Microsoft Word or LibreOffice and select Update Table of Contents to populate page numbers in the TOC below.*
 
@@ -360,13 +360,15 @@ This framework **does not make moral determinations**. Whether any use of an LLM
 
 This framework **acknowledges that complete verification is not possible**. As AI tools become more deeply embedded in everyday software, the line between AI-assisted and non-AI-assisted work will become increasingly difficult to locate with precision. This framework responds to that reality by establishing a good-faith standard of practice rather than an absolute guarantee --- one that gives authors clear guidance on how to avoid generative AI use, and a shared vocabulary for declaring that they have done so.
 
+**This framework does not govern undisclosed AI use by third parties.** The good-faith standard applies to the author's own use of AI tools. It cannot and does not extend to cases where a third party --- an editor, beta reader, collaborator, or anyone else --- uses AI tools without the author's knowledge and returns AI-influenced or AI-generated content as their own feedback or edits. Such deception is a failure of the third party's honesty, not a failure of this framework. No classification standard for human creative work can guarantee against undisclosed third-party deception; this framework does not attempt to do so. Moral responsibility in such cases rests entirely with the party who was dishonest.
+
 # Appendix A: Quick Reference
 
 *A condensed summary of the framework for quick consultation. This appendix is derived from the main document and updated alongside it.*
 
 **AI-Assisted Writing: Quick Reference**
 
-*Version 1.4 \| A Framework for Classification*
+*Version 1.5 \| A Framework for Classification*
 
 ## The Core Rule
 
@@ -608,7 +610,7 @@ No. This framework is a classification tool, not an ethical or moral arbiter. It
 
 No. This framework establishes a good-faith standard of practice, not a guarantee. It cannot be used to prove a negative. What it can do is give you a clear basis for declaring, in good faith, that you followed its guidelines.
 
-*Version 1.4 --- Working Draft*
+*Version 1.5 --- Working Draft*
 
 *This document is intended as a living framework, subject to revision as AI tools and creative practices continue to evolve.*
 
@@ -645,3 +647,9 @@ Integrated Quick Reference as Appendix A and FAQ as Appendix B within the main d
 **Date:** March 2026
 
 Added Verifiability in Practice subsection (three-artifact observable compliance protocol, scoped to publication contexts). Added Flag-Only Mode rule and hallucinated-flag clarification to the Flag operation. Replaced anthropomorphic "AI judgment/taste" language with "decisions not traceable to an author-specified rule or reference" throughout, with a clarifying footnote. Added statement positioning the framework relative to publisher disclosure requirements. Added Appendix B (Transcription Compliance Checklist), Appendix C (Disclosure Templates), Appendix D (Author Self-Audit Worksheet). Renumbered FAQ to Appendix E. Minor author edits applied to uploaded canonical version.
+
+## Version 1.5
+
+**Date:** March 2026
+
+Added explicit statement to Scope and Purpose clarifying that the good-faith standard applies to the author's own AI use only, and that the framework does not govern undisclosed AI use by third parties. Moral responsibility for such deception rests with the third party, not the author.
