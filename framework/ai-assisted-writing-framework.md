@@ -2,9 +2,9 @@
 
 **A Framework for Classification**
 
-*Version 1.3 --- Working Draft*
+*Version 1.4 --- Working Draft*
 
-*Note: Open this document in Microsoft Word or LibreOffice and select Update Table of Contents to populate the TOC below.*
+*Note: Open this document in Microsoft Word or LibreOffice and select Update Table of Contents to populate page numbers in the TOC below.*
 
 **Table of Contents**
 
@@ -18,31 +18,39 @@ Why Atomic Operations?2
 
 The Two-Dimensional Test2
 
-The Atomic Operations2
+    Verifiability in Practice2
 
-    1. Score (Assistive)2
+The Atomic Operations3
+
+    1. Score (Assistive)3
 
     2. Flag (Assistive)3
 
-    3. Substitute (Assistive or Generative)3
+    3. Substitute (Assistive or Generative)4
 
     4. Reorder (Assistive or Generative)4
 
-    5. Expand (Generative)4
+    5. Expand (Generative)5
 
 Transcription: A Meta-Operation5
 
     Input Transcription5
 
-    Output Transcription5
+    Output Transcription6
 
 The Substitute Operation: The Three-Condition Test6
 
-Scope and Purpose of This Framework6
+Scope and Purpose of This Framework7
 
-Appendix A: Quick Reference7
+Appendix A: Quick Reference8
 
-Appendix B: Frequently Asked Questions8
+Appendix B: Transcription Compliance Checklist9
+
+Appendix C: Disclosure Templates10
+
+Appendix D: Author Self-Audit Worksheet11
+
+Appendix E: Frequently Asked Questions12
 
 # Statement of Purpose
 
@@ -59,6 +67,8 @@ This framework is intended to:
 - **Serve as a starting point for an ongoing conversation** about human creative practice in an environment where AI tools are increasingly embedded in everyday software.
 
 This framework is not a detection tool, an enforcement mechanism, or a legal or moral judgment. It is a good-faith standard of practice. It acknowledges that complete verification of AI involvement in any written work is not possible, and responds to that reality by establishing clear principles rather than absolute guarantees.
+
+This framework complements, rather than competes with, publisher disclosure requirements by providing the precise classification language those policies currently lack.
 
 # First Principles
 
@@ -84,7 +94,9 @@ The common thread across all these forms is not the medium but the authorial int
 
 **Evaluative Operation:** A subset of assistive operations. An operation that examines the text and returns an observation, measurement, or identification of a deficiency, without making any change to the text itself.
 
-**Generative Operation:** An operation performed by an AI that produces or arranges text based on the AI's own judgment, taste, or creative interpretation. Generative operations introduce new authorial decisions into the work, regardless of the degree of human editing applied afterward.
+**Generative Operation:** An operation performed by an AI that produces or arranges text through decisions not traceable to an explicit, author-specified rule or reference.¹ Generative operations introduce new authorial decisions into the work, regardless of the degree of human editing applied afterward.
+
+¹ This framework makes no claim about LLM consciousness or intent; the test is the traceability of creative agency to an author-specified rule, not the internal mechanism of the model.
 
 **Good-Faith Standard:** This framework governs intent and practice, not outcomes. An author operating in good faith is one who has taken all reasonable steps to constrain AI judgment, and has explicitly required that any ambiguity be returned to human control rather than resolved autonomously by the AI.
 
@@ -110,13 +122,27 @@ For any operation to qualify as Assistive, it must pass on two dimensions:
 
 **Dimension 1: The output must not introduce new authorial decisions into the text.**
 
-The operation must not add, remove, or rearrange content in a way that reflects the AI's judgment, taste, or creative interpretation.
+The operation must not add, remove, or rearrange content in a way that reflects decisions not traceable to an author-specified rule or reference.
 
 **Dimension 2: The process used to produce the output must not require judgment.**
 
 The operation must be executable using a pre-existing, human-specified ruleset, without the AI filling in gaps using its own discretion.
 
 Both dimensions must pass for an operation to be classified as Assistive. An operation that produces innocent-looking output --- such as a flag or a score --- can still be Generative if the process required to produce it involved judgment. The form of the output does not determine the classification; the nature of both the output and the process does.
+
+## Verifiability in Practice
+
+The two-dimensional test is designed to be observable at the human-tool boundary, not inside the model. In publication contexts where classification may be subject to review, an author should be able to produce three inspectable artifacts for any operation claimed as Assistive:
+
+- **(a) The exact prompt or tool configuration used** --- demonstrating that the operation was constrained to a specific, rule-based task
+
+- **(b) The raw output returned by the tool** --- flags or scores only, with no bundled suggestions or rewrites
+
+- **(c) A one-sentence justification** linking the operation to a specific external reference or author-provided instruction
+
+If any artifact is missing, or if the output contains generative suggestions, the operation defaults to Generative for the affected passage. Note that this protocol applies to publication and disclosure contexts; authors using AI tools for personal drafting are not required to archive every interaction, but should be able to describe their process in general terms consistent with this framework.
+
+Any tool that returns a flag or score bundled with rewrite suggestions, alternative phrasing, or "how to fix" commentary has performed a Generative Substitute in the same pass. Authors must disable suggestion features or configure tools to return flag and score output only. A flag that turns out to be incorrect --- for example, a passive voice detector that misidentifies an active sentence --- is a mechanical error, not a creative act. Just as a human proofreader's mistaken flag does not make a book "editor-generated," a hallucinated flag does not make a manuscript AI-Generated.
 
 # The Atomic Operations
 
@@ -134,7 +160,7 @@ The framework defines five atomic operations. Following the five atomic operatio
 
 ## 1. Score (Assistive)
 
-The LLM measures a quantifiable property of the text against a defined standard and returns a result, without making any change to the text. Scoring necessarily implies that a measurement outside a defined range may warrant the author's attention --- that is its purpose. What scoring does not do is tell the author specifically how to address the result, or make a judgment about what should change. The author retains full creative authority over whether and how to respond.
+The LLM measures a quantifiable property of the text against a defined standard and returns a result, without making any change to the text. Scoring necessarily implies that a measurement outside a defined range may warrant the author's attention --- that is its purpose. What scoring does not do is tell the author specifically how to address the result, or make decisions about what should change that are not traceable to an author-specified standard. The author retains full creative authority over whether and how to respond.
 
 ### Examples:
 
@@ -150,9 +176,9 @@ The LLM measures a quantifiable property of the text against a defined standard 
 
 ## 2. Flag (Assistive)
 
-The LLM identifies an element of the text and brings it to the author's attention, without making any change to the text. Flagging something necessarily implies that the flagged element may warrant the author's attention --- that is its purpose. What flagging does not do is tell the author specifically how to address the identified element, or make a judgment about what the correction should be. The author retains full creative authority over whether and how to respond.
+The LLM identifies an element of the text and brings it to the author's attention, without making any change to the text. Flagging necessarily implies the flagged element may warrant attention --- that is its purpose. What flagging does not do is tell the author how to address the element or make decisions about correction that are not traceable to an author-specified rule. The author retains full creative authority over whether and how to respond.
 
-A Flag operation must pass the two-dimensional test. An operation that produces flag-shaped output --- "this element may need attention" --- is still Generative if the process required to identify it involved judgment rather than a mechanical, rule-based operation.
+A Flag operation must pass the two-dimensional test. An operation that produces flag-shaped output --- "this element may need attention" --- is still Generative if the process required to identify it involved judgment rather than a mechanical, rule-based operation. Authors must ensure tools are configured to return flag output only, with no bundled suggestions or rewrites.
 
 ### Examples:
 
@@ -176,7 +202,7 @@ The Substitute operation covers any replacement of one element with another, inc
 
 **Substitute is Assistive** when it corrects a demonstrable, explainable deficiency in the existing text, and the correction is fully determined by a pre-existing, human-specified rule or reference.
 
-**Substitute is Generative** when the replacement is selected on the basis of the AI's judgment, taste, style, or creative interpretation --- or when the correction is determined by consulting another LLM.
+**Substitute is Generative** when the replacement is selected through decisions not traceable to an explicit, author-specified rule or reference.
 
 ### Assistive Substitute --- Examples:
 
@@ -198,13 +224,13 @@ The Substitute operation covers any replacement of one element with another, inc
 
 - Replacing a verb with a "stronger" or "more vivid" alternative selected by the LLM
 
-- Rewriting a sentence for "clarity" or "flow" based on the LLM's assessment
+- Rewriting a sentence for "clarity" or "flow" based on decisions not traceable to an author-specified rule
 
-- Suggesting a "better" word from a thesaurus based on the LLM's judgment of context and tone
+- Suggesting a "better" word from a thesaurus based on context and tone assessment
 
-- Replacing "weak" sentence openings with alternatives the LLM considers more engaging
+- Replacing "weak" sentence openings with alternatives the LLM selects
 
-- Inserting a transition sentence between paragraphs based on the LLM's assessment of narrative flow
+- Inserting a transition sentence between paragraphs based on narrative flow assessment
 
 ## 4. Reorder (Assistive or Generative)
 
@@ -212,9 +238,9 @@ The Reorder operation rearranges existing elements of the text. Like Substitute,
 
 **Reorder is Assistive** when the intended sequence is fully specified by the author in advance --- for example, through internal notes or explicit ordering instructions --- and the LLM is purely executing those instructions. In this case the LLM is making no authorial decisions; the author has already made them.
 
-**Reorder is Generative** when the LLM determines the sequence based on its own judgment about narrative structure, pacing, logic, or any other evaluative criterion.
+**Reorder is Generative** when the LLM determines the sequence through decisions not traceable to an explicit author-specified instruction.
 
-When an author's ordering instructions are incomplete or ambiguous, the good-faith standard requires that the LLM flag ambiguous cases for human resolution rather than resolving them autonomously. Any ambiguity resolved by the LLM without author direction renders that operation Generative.
+When an author's ordering instructions are incomplete or ambiguous, the good-faith standard requires that the LLM flag ambiguous cases for human resolution rather than resolving them autonomously. Any ambiguity resolved without author direction renders that operation Generative.
 
 ### Assistive Reorder --- Examples:
 
@@ -226,7 +252,7 @@ When an author's ordering instructions are incomplete or ambiguous, the good-fai
 
 ### Generative Reorder --- Examples:
 
-- Suggesting that a scene be moved to a different position based on the LLM's assessment of narrative flow
+- Suggesting that a scene be moved to a different position based on narrative flow assessment
 
 - Restructuring the order of sentences within a paragraph for "better flow"
 
@@ -242,11 +268,11 @@ The Expand operation increases the length or detail of existing text in a way th
 
 - Expanding a one-paragraph scene summary into a fully written scene
 
-- Adding sensory detail to a passage the LLM considers sparse
+- Adding sensory detail to a passage
 
 - Elaborating on a character's internal monologue based on context provided elsewhere in the text
 
-- Extending a piece of dialogue the LLM considers abruptly concluded
+- Extending a piece of dialogue
 
 - Taking a brief outline or set of notes and generating a full draft from them
 
@@ -264,7 +290,7 @@ The classification of any Transcription as Assistive or Generative is determined
 
 When converting human-authored source material into digital text, a variety of atomic operations may be applied in the course of faithful rendering. These are not departures from transcription --- they are part of it.
 
-For example, spoken audio does not encode written grammatical distinctions such as "they're," "there," and "their." Resolving these during transcription is an Assistive Substitute operation --- the correct form is determined by grammatical rule and surrounding context, not by the AI's creative judgment. Inferring an unclear word from context is Assistive provided the inference is **defensible by rule and context** --- that is, a human transcriptionist following the same rules would arrive at the same result. Where no rule-determinable answer exists, the passage must be flagged for human review rather than resolved autonomously.
+For example, spoken audio does not encode written grammatical distinctions such as "they're," "there," and "their." Resolving these during transcription is an Assistive Substitute operation --- the correct form is determined by grammatical rule and surrounding context. Inferring an unclear word from context is Assistive provided the inference is **defensible by rule and context** --- that is, a human transcriptionist following the same rules would arrive at the same result. The standard is not that the answer be unambiguous, but that it be rule-determinable. Where no rule-determinable answer exists, the passage must be flagged for human review rather than resolved autonomously. See Appendix B for a Transcription Compliance Checklist.
 
 ### Assistive Input Transcription --- Examples:
 
@@ -298,7 +324,7 @@ A robotic, phonetic rendering of text into audio applies no atomic operations be
 
 ### Text to Image:
 
-Any conversion of text into an image is Generative by definition. Generating a visual representation from a written description requires the AI to make countless creative decisions --- composition, style, color, detail, interpretation --- none of which are determinable by rule from the source text. There is no Assistive form of text-to-image transcription.
+Any conversion of text into an image is Generative by definition. Generating a visual representation from a written description requires decisions not traceable to any rule derivable from the source text alone. There is no Assistive form of text-to-image transcription.
 
 # The Substitute Operation: The Three-Condition Test
 
@@ -318,7 +344,7 @@ The rule, standard, or reference must be a documented, human-codified resource -
 
 **Condition 2: The deficiency is identifiable without appealing to taste, style, or judgment.**
 
-There must be an identifiable, objective error or variance in the existing text --- not merely something that could be improved, but something that is verifiably wrong or inconsistent by reference to the external standard. A misspelled word is demonstrably wrong. A verb that could be "stronger" is not demonstrably wrong --- it is a matter of judgment.
+There must be an identifiable, objective error or variance in the existing text --- not merely something that could be improved, but something that is verifiably wrong or inconsistent by reference to the external standard. A misspelled word is demonstrably wrong. A verb that could be "stronger" is not demonstrably wrong.
 
 **Condition 3: The correction does not require generative output to execute.**
 
@@ -340,7 +366,7 @@ This framework **acknowledges that complete verification is not possible**. As A
 
 **AI-Assisted Writing: Quick Reference**
 
-*Version 1.3 \| A Framework for Classification*
+*Version 1.4 \| A Framework for Classification*
 
 ## The Core Rule
 
@@ -350,7 +376,7 @@ If all operations applied to a human-authored text are Assistive, the result is 
 
 **Score** --- Always Assistive. Measure a quantifiable property of the text against a defined standard. No changes made. No suggestions offered.
 
-**Flag** --- Always Assistive. Identify an element for the author's attention. No changes made. No suggestions offered. Must not itself require judgment to produce.
+**Flag** --- Always Assistive. Identify an element for the author's attention. No changes made. No suggestions offered. Must not itself require judgment to produce. Tools must be configured for flag/score output only --- no bundled rewrites.
 
 **Substitute** --- Assistive or Generative. Replace one token or phrase with another. Encompasses deletion ("replace with nothing") and insertion ("replace nothing with something"). Assistive only when the three-condition test is met. Otherwise Generative.
 
@@ -374,7 +400,7 @@ All three conditions must be met. If any one fails, the operation is Generative.
 
 For any operation to be Assistive, both must be true:
 
-- **Output:** Does not introduce new authorial decisions into the text
+- **Output:** Does not introduce decisions not traceable to an author-specified rule or reference
 
 - **Process:** Does not require judgment to produce --- executable by pre-existing, human-specified rules alone
 
@@ -388,11 +414,143 @@ The framework applies to any expression of authorial intent regardless of medium
 
 ## The Good-Faith Standard
 
-This framework cannot guarantee that no AI judgment was applied. It establishes a standard of practice: the author took all reasonable steps to constrain AI judgment, and explicitly required that any ambiguity be returned to human control rather than resolved autonomously.
+The author took all reasonable steps to constrain AI judgment, and explicitly required that any ambiguity be returned to human control rather than resolved autonomously. In publication contexts, this means being able to produce: (a) the prompt or tool configuration, (b) the raw output, and (c) a one-sentence justification linking the operation to a specific rule or instruction.
 
 *This framework is a classification tool only. It makes no legal or moral determinations.*
 
-# Appendix B: Frequently Asked Questions
+# Appendix B: Transcription Compliance Checklist
+
+*Use this checklist when converting human-authored source material from one medium to another. Each item must be satisfied for the transcription to qualify as Assistive.*
+
+## Before Transcription
+
+- Transcription tool is configured to flag --- not silently resolve --- ambiguous segments
+
+- Homophone and word-choice resolution is limited to grammatical rules and immediate sentence context
+
+- No "narrative fit" or stylistic inference is enabled; tool is not permitted to choose words based on story content or tone
+
+- Tool suggestion or rewrite features are disabled; output is transcript only
+
+## During Transcription
+
+- Ambiguous segments are returned as flagged placeholders (e.g., \[unclear\]) rather than guessed words
+
+- Any word the tool cannot determine by rule and context is flagged for human review
+
+- No Expand operations are applied --- the tool does not elaborate, complete, or extend any portion of the source material
+
+## After Transcription
+
+- Author reviews all flagged segments and resolves them manually
+
+- Any segment resolved by the author --- not the tool --- is recorded as a human editorial decision
+
+- Any segment silently resolved by the tool that should have been flagged is reclassified as Generative and disclosed accordingly
+
+## Output Transcription (Text to Speech)
+
+- Text-to-speech output is a faithful, phonetic rendering of the text as written
+
+- No expressive inflection, emotional tone, pacing adjustments, or interpretive additions are applied by the tool
+
+- If expressive features are used, the audio output is classified as Generative
+
+## Text to Image
+
+Text-to-image conversion is always Generative. No checklist applies. Disclose accordingly.
+
+# Appendix C: Disclosure Templates
+
+*The following templates are provided for authors disclosing AI use in publication contexts. Select and adapt the appropriate template. These templates are consistent with current publisher disclosure practices and are designed to complement rather than replace any specific publisher requirements.*
+
+## Template 1: AI-Assisted Only
+
+Use when all AI operations applied to the work are Assistive under this framework.
+
+**AI Use Disclosure**
+
+This work was produced using AI-Assisted operations only, as defined by the AI-Assisted Writing Framework v\[version\]. AI tools were used exclusively for \[describe operations: e.g., spell check, grammar check, readability scoring, continuity flagging\]. No AI-generated text, structure, or content appears in this work. All creative and editorial decisions were made by the author.
+
+## Template 2: Mixed AI-Assisted and AI-Generated
+
+Use when the work contains both Assistive and Generative AI operations.
+
+**AI Use Disclosure**
+
+This work contains both AI-Assisted and AI-Generated elements, as defined by the AI-Assisted Writing Framework v\[version\]. AI-Assisted operations (spell check, grammar check, \[other\]) were applied throughout. AI-Generated content appears in the following locations: \[describe locations or percentage, e.g., "the outline was AI-generated; all prose is human-authored" or "Sections 3.2--3.4 (approximately 12% of text) were produced using \[tool\] for \[operation\]"\]. All other content is human-authored.
+
+## Template 3: AI-Assisted Transcription
+
+Use when the work originated as audio dictation or other non-text source material processed by an AI transcription tool.
+
+**AI Use Disclosure**
+
+This work was originally composed as \[audio dictation / handwritten manuscript / other\] and converted to digital text using \[tool name\]. The transcription process applied Assistive operations only (homophone resolution by grammatical rule, correction of mechanical transcription errors). All ambiguous segments were reviewed and resolved by the author. No AI-generated content was introduced during transcription. Subsequent AI use: \[describe or state "none"\].
+
+# Appendix D: Author Self-Audit Worksheet
+
+*Work through this checklist for each AI tool interaction before submitting or publishing your work. This worksheet is designed to take under 10 minutes per tool session.*
+
+## Step 1: Identify the Operation
+
+For each AI tool interaction, answer the following:
+
+- What did I ask the tool to do?
+
+- What did the tool return?
+
+- Did the tool's output include any suggested rewrites, alternative phrasing, or "how to fix" commentary?
+
+If yes to the last question: the tool performed a Generative Substitute in the same pass as any flag or score. Discard the suggestions and use only the flag/score output, or disclose the affected passages as AI-Generated.
+
+## Step 2: Apply the Two-Dimensional Test
+
+For each operation, confirm both:
+
+- **Output:** The tool's output does not introduce decisions not traceable to a rule or reference I specified
+
+- **Process:** The tool could have been replaced by a human following the same rules and arrived at the same result
+
+If either fails: the operation is Generative. Disclose accordingly.
+
+## Step 3: Apply the Three-Condition Test (Substitute operations only)
+
+For any substitution, deletion, or insertion, confirm all three:
+
+- I can name the specific rule, standard, or reference that identifies the deficiency
+
+- That reference exists independently of any LLM
+
+- The correction is deterministic --- the same rule applied to the same deficiency always produces the same result
+
+If any condition fails: the operation is Generative. Disclose accordingly.
+
+## Step 4: Confirm Tool Configuration
+
+- Suggestion/rewrite features were disabled or ignored
+
+- Output was flags, scores, or rule-determined corrections only
+
+- Any ambiguous cases were returned to me for manual resolution
+
+## Step 5: Record Your Process (Publication Contexts)
+
+For each Assistive operation you intend to declare, note:
+
+- \(a\) The exact prompt or tool configuration used
+
+- \(b\) The raw output returned by the tool
+
+- \(c\) A one-sentence justification linking the operation to a specific rule or instruction
+
+Keep these records until the work is published. If any record is missing, the operation defaults to Generative for the affected passage.
+
+## Step 6: Complete Your Disclosure
+
+Select the appropriate template from Appendix C and complete it before submission. If in doubt about any passage, disclose it as AI-Generated. Overclaiming AI-Assisted status is a greater risk than overclaiming AI-Generated status.
+
+# Appendix E: Frequently Asked Questions
 
 ### Q: If I use an LLM only for spell check and grammar check, do I need to disclose AI assistance?
 
@@ -400,7 +558,7 @@ Under this framework, spell check and grammar check --- when limited to correcti
 
 ### Q: My writing tool flags passive voice and suggests rewrites at the same time. Is that AI-Assisted or AI-Generated?
 
-Both, simultaneously. The flagging component is Assistive. The rewrite suggestion is Generative. Under this framework, any interaction that includes a Generative operation --- even alongside Assistive ones --- produces AI-Generated content. You may choose to ignore the rewrite suggestions and use only the flags, in which case your use of the tool is Assistive. But if you accept or incorporate any suggested rewrites, the affected portions are AI-Generated.
+Both, simultaneously. The flagging component is Assistive. The rewrite suggestion is Generative. Under this framework, any interaction that includes a Generative operation --- even alongside Assistive ones --- produces AI-Generated content for the affected passage. You may choose to ignore the rewrite suggestions and use only the flags, in which case your use of the tool is Assistive. If you accept or incorporate any suggested rewrites, the affected portions are AI-Generated.
 
 ### Q: I asked an LLM to check my manuscript for continuity errors. Is that AI-Assisted?
 
@@ -412,7 +570,7 @@ It depends on whether the ordering was specified by you in advance. If you provi
 
 ### Q: I dictate my writing and use AI transcription software. Is that AI-Assisted?
 
-In most cases, yes. Resolving homophones like "they're/there/their" by grammatical rule is an Assistive Substitute applied during transcription. Inferring an unclear word from context is also Assistive, provided the inference is defensible by rule and context. Where a word genuinely cannot be determined by rule and context, the good-faith standard requires flagging it for human review rather than guessing.
+In most cases, yes. Resolving homophones like "they're/there/their" by grammatical rule is an Assistive Substitute applied during transcription. Inferring an unclear word from context is also Assistive, provided the inference is defensible by rule and context. Where a word genuinely cannot be determined by rule and context, the good-faith standard requires flagging it for human review rather than guessing. See Appendix B for a full Transcription Compliance Checklist.
 
 ### Q: My transcription software rendered a word incorrectly because it wasn't in its vocabulary. Is that Generative?
 
@@ -420,7 +578,7 @@ No. A transcription error --- where the tool attempts faithful reproduction but 
 
 ### Q: Is text-to-speech AI-Assisted or AI-Generated?
 
-It depends. A phonetic, robotic rendering that faithfully represents the text as written is Assistive. An expressive rendering that adds warmth, inflection, pacing, or emotional interpretation is Generative --- it introduces creative decisions not present in the source text.
+It depends. A phonetic, robotic rendering that faithfully represents the text as written is Assistive. An expressive rendering that adds warmth, inflection, pacing, or emotional interpretation is Generative --- it introduces decisions not traceable to rules derivable from the source text.
 
 ### Q: Is AI-generated artwork based on my text considered AI-Assisted?
 
@@ -440,7 +598,7 @@ No. Classification is determined by the nature of the operations performed, not 
 
 ### Q: My spell checker suggests replacements that may be generated by an LLM rather than looked up from a table. Does that make it Generative?
 
-This is precisely the kind of edge case the good-faith standard is designed to address. As AI becomes more deeply embedded in everyday tools, it will become increasingly difficult to verify whether a given suggestion was produced mechanically or generatively. The good-faith standard requires that you take all reasonable steps to constrain AI judgment and return ambiguous cases to human control.
+This is precisely the kind of edge case the good-faith standard is designed to address. The good-faith standard requires that you take all reasonable steps to constrain AI judgment and return ambiguous cases to human control. If a tool does not allow you to disable suggestion features or verify its correction method, treat those suggestions as Generative and disclose accordingly.
 
 ### Q: Some people believe any use of an LLM is wrong, regardless of how it is used. Does this framework take a position on that?
 
@@ -450,6 +608,40 @@ No. This framework is a classification tool, not an ethical or moral arbiter. It
 
 No. This framework establishes a good-faith standard of practice, not a guarantee. It cannot be used to prove a negative. What it can do is give you a clear basis for declaring, in good faith, that you followed its guidelines.
 
-*Version 1.3 --- Working Draft*
+*Version 1.4 --- Working Draft*
 
 *This document is intended as a living framework, subject to revision as AI tools and creative practices continue to evolve.*
+
+# Revision History
+
+*This page records key changes between versions. Update this section whenever a new version is issued.*
+
+## Version 1.0
+
+**Date:** Febuary 2026 (initial draft)
+
+Initial framework established. Defined the five atomic operations (Score, Flag, Substitute, Reorder, Expand), the Two-Dimensional Test, and the Three-Condition Test for Substitute. Introduced the good-faith standard. Included definitions, rationale for atomic operations, operation-by-operation examples, and an FAQ appendix.
+
+## Version 1.1
+
+**Date:** Febuary 2026
+
+Expanded the definition of baseline input from "Human-Generated Text" to "Human-Authored Source Material" to encompass typed text, scanned pages, handwriting, and audio dictation. Added Transcription as a preliminary meta-operation covering input and output media conversion, with Assistive and Generative forms. Added FAQ entries for dictation, transcription errors, text-to-speech, and AI-generated artwork.
+
+## Version 1.2
+
+**Date:** Febuary 2026
+
+Reclassified Transcription as a meta-operation that inherits its Assistive/Generative status from the atomic operations applied during conversion, rather than a standalone preliminary step. Clarified that homophone resolution and contextual inference during transcription are Assistive Substitute operations, provided they are defensible by rule and context. Added symmetric treatment of output transcription (text-to-speech, text-to-image). Added Quick Reference as Appendix A.
+
+## Version 1.3
+
+**Date:** Febuary 2026
+
+Integrated Quick Reference as Appendix A and FAQ as Appendix B within the main document, replacing standalone files. Added manual dot-leader Table of Contents. Corrected duplicate Statement of Purpose introduced in v1.2. Minor editorial cleanup throughout.
+
+## Version 1.4
+
+**Date:** March 2026
+
+Added Verifiability in Practice subsection (three-artifact observable compliance protocol, scoped to publication contexts). Added Flag-Only Mode rule and hallucinated-flag clarification to the Flag operation. Replaced anthropomorphic "AI judgment/taste" language with "decisions not traceable to an author-specified rule or reference" throughout, with a clarifying footnote. Added statement positioning the framework relative to publisher disclosure requirements. Added Appendix B (Transcription Compliance Checklist), Appendix C (Disclosure Templates), Appendix D (Author Self-Audit Worksheet). Renumbered FAQ to Appendix E. Minor author edits applied to uploaded canonical version.
