@@ -2,7 +2,7 @@
 
 **A Definition**
 
-*Companion to Framework v1.6 --- March 2026*
+*Companion to Framework v1.7 --- March 2026*
 
 **The Definition**
 
