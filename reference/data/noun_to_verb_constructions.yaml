@@ -1,0 +1,7 @@
+# "gave a/took a/give a/take a" + noun -> single verb. Populate as found.
+table:
+  "gave a sigh": "sighed"
+  "gave a nod": "nodded"
+  "gave a smile": "smiled"
+  "took a look": "looked"
+  "give a shrug": "shrug"

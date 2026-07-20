@@ -1,0 +1,483 @@
+# ============================================================================
+# Sweep Configuration — Resurgence editing project
+# ============================================================================
+# Maps every rule in editing_commands (Sections 1-4) to:
+#   - tier: sweep | sweep_candidates | context
+#   - type: regex | lookup | number_conversion | word_list   (sweep/sweep_candidates only)
+#   - the actual detection/application logic for that tier
+#
+# HOW TO READ THIS FILE
+#   tier: sweep             -> script finds AND applies automatically. No judgment call.
+#   tier: sweep_candidates  -> script finds every instance; each still gets a quick
+#                              context check before applying (highlight or fix).
+#   tier: context           -> not sweep-eligible at all. Handled during the close-read
+#                              pass. No pattern needed; entry exists so every rule in
+#                              editing_commands has a matching entry here (nothing falls
+#                              through the cracks silently).
+#
+# style_class (FLAG rules only): craft | personal
+#   Lets the "which checks should I run" menu (mechanical / craft / personal-style /
+#   consistency / all) filter FLAG rules without re-deriving the category live.
+#
+# MAINTENANCE RULE
+#   Rule wording lives in editing_commands. Detection logic lives here. If you edit a
+#   rule's *behavior* in editing_commands, update the matching entry here in the same
+#   session — the rule_id is the join key between the two documents.
+#
+# version: 1.0
+# paired_with: editing_commands_v2.2 (Part Two Sections 1-2, Part Three Sections 3-4)
+# ============================================================================
+
+rules:
+
+  # ---------------------------------------------------------------------
+  # SECTION 1 — FIX Rules
+  # ---------------------------------------------------------------------
+
+  "1.1a":
+    description: "Remove leading spaces from paragraphs"
+    tier: sweep
+    type: regex
+    pattern: '^[ \t]+'
+    replacement: ''
+    scope: paragraph_start
+
+  "1.1b":
+    description: "Remove trailing spaces from paragraphs"
+    tier: sweep
+    type: regex
+    pattern: '[ \t]+$'
+    replacement: ''
+    scope: paragraph_end
+
+  "1.1c":
+    description: "Collapse double/multiple spaces to single space"
+    tier: sweep
+    type: regex
+    pattern: '  +'
+    replacement: ' '
+
+  "1.1d":
+    description: "Remove space before a period"
+    tier: sweep
+    type: regex
+    pattern: ' +\.'
+    replacement: '.'
+
+  "1.1e":
+    description: "Remove excess space before a comma"
+    tier: sweep
+    type: regex
+    pattern: ' +,'
+    replacement: ','
+
+  "1.1f":
+    description: "Add missing space after a comma"
+    tier: sweep
+    type: regex
+    pattern: ',(?=[^\s"”’])'
+    replacement: ', '
+    notes: "Skip if comma is inside a number (e.g. 1,200) — exclude with negative lookbehind for digit."
+    exceptions:
+      - pattern: '(?<=\d),(?=\d)'
+        reason: "numeral grouping, e.g. 1,200"
+
+  "1.2a":
+    description: "Replace -- with em-dash"
+    tier: sweep
+    type: regex
+    pattern: '--'
+    replacement: '—'
+    run_order: 1
+    notes: "Must run before 1.2b so newly created em-dashes get their spaces cleaned."
+
+  "1.2b":
+    description: "Remove spaces before/after dashes (hyphen, en-dash, em-dash)"
+    tier: sweep
+    type: regex
+    pattern: ' *([-–—]) *'
+    replacement: '\1'
+    run_order: 2
+
+  "1.2c":
+    description: "Replace ... with proper ellipsis character"
+    tier: sweep
+    type: regex
+    pattern: '\.\.\.'
+    replacement: '…'
+
+  "1.2d":
+    description: "Ensure ellipsis between words is followed by a single space"
+    tier: sweep
+    type: regex
+    pattern: '…(?=\w)'
+    replacement: '… '
+
+  "1.3a":
+    description: "Move commas/periods inside closing quotation marks"
+    tier: sweep
+    type: regex
+    pattern: '([”’])([.,])'
+    replacement: '\2\1'
+    notes: "American convention. Skip if manuscript uses British quote-punctuation style elsewhere — verify before first run."
+
+  "1.3b":
+    description: "Fix strange punctuation combinations (e.g. \".,\" \",.\")"
+    tier: sweep
+    type: regex
+    pattern: '[.,]{2,}'
+    replacement: '.'
+    notes: "Low-frequency; verify each match manually the first few times rather than trusting blind — ambiguous which mark should survive."
+
+  "1.3c":
+    description: "Reformat straight quotes to smart (curly) quotes"
+    tier: sweep
+    type: lookup
+    handler: smart_quote_conversion
+    run_order: 3
+    notes: "Standard deterministic algorithm (opening vs closing based on preceding character), not a plain regex substitution — use a maintained smart-quote function, not ad hoc patterns."
+
+  "1.4":
+    description: "Fix inappropriate hyphen/en-dash/em-dash usage for context"
+    tier: context
+    notes: "Requires knowing intent (range vs. compound vs. interruption). Not sweep-eligible."
+
+  "1.5a":
+    description: "Replace OK/Ok/ok with Okay/okay"
+    tier: sweep
+    type: lookup
+    table:
+      "OK": "Okay"
+      "Ok": "Okay"
+      "ok": "okay"
+    word_boundary: true
+
+  "1.5b":
+    description: "Replace British/Commonwealth spellings with American equivalents"
+    tier: sweep
+    type: lookup
+    table_ref: "british_american_spelling.yaml"
+    notes: "Externalized — this list grows over time; keep it in its own file rather than inline here."
+
+  "1.6":
+    description: "Fix clear-cut a/an errors"
+    tier: sweep_candidates
+    type: regex
+    pattern: '\b(a)\s+([aeiouAEIOU]\w*)\b|\b(an)\s+([^aeiouAEIOU\s]\w*)\b'
+    notes: "Clear-cut cases only (a apple, an dog). Silent-h and other phonetic edge cases (an historic) route to Rule 2.1 (FLAG), not this rule."
+
+  "1.7":
+    description: "Spell out numerals under 100, except addresses/percentages/exact times/dates"
+    tier: sweep
+    type: number_conversion
+    direction: numeral_to_words
+    range: [0, 99]
+    exceptions:
+      - pattern: '\d+\s+(?:[A-Z]\w*\s+)?(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln)\b'
+        reason: "street address"
+      - pattern: '\d+%'
+        reason: "percentage"
+      - pattern: '\d{1,2}:\d{2}\s?(AM|PM|am|pm|a\.m\.|p\.m\.)'
+        reason: "exact time with colon"
+      - pattern: '\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b'
+        reason: "calendar date"
+      - pattern: '\d{1,2}/\d{1,2}/\d{2,4}'
+        reason: "calendar date, numeral format"
+
+  "1.8":
+    description: "Add missing Oxford commas in lists of three or more items"
+    tier: context
+    notes: "Requires parsing list structure vs. compound predicate. High false-positive risk as pure regex — keep in close-read."
+
+  "1.9":
+    description: "Capitalize first word after sentence-ending punctuation where missing"
+    tier: sweep
+    type: regex
+    pattern: '([.?!]["”’]?\s+)([a-z])'
+    replacement_fn: "capitalize_group_2"
+    notes: "Replacement needs a function (uppercase the captured letter), not a literal string — flag for script author."
+
+  "1.10":
+    description: "Remove unintended repeated words (e.g. \"the the\")"
+    tier: sweep
+    type: regex
+    pattern: '\b(\w+)\s+\1\b'
+    case_insensitive: true
+    notes: "Verify match isn't intentional repetition for emphasis before deleting — keep as sweep but log every match for a one-line human confirmation, since intentional doubling does occur in dialogue."
+
+  "1.11a":
+    description: 'Replace "in order to" with "to"'
+    tier: sweep
+    type: regex
+    pattern: '\bin order to\b'
+    replacement: 'to'
+
+  "1.11b":
+    description: 'Replace "in the process of [verb]-ing" with "[verb]-ing"'
+    tier: sweep
+    type: regex
+    pattern: '\bin the process of (\w+ing)\b'
+    replacement: '\1'
+
+  "1.11c":
+    description: 'Remove "give a"/"gave a"/"took a"/"take a" + verb (e.g. "gave a sigh" -> "sighed")'
+    tier: sweep
+    type: lookup
+    table_ref: "noun_to_verb_constructions.yaml"
+    notes: "Needs a curated noun->verb mapping (sigh->sighed, nod->nodded, etc.), not blind regex. Small table, grows as new instances are found."
+
+  "1.12":
+    description: 'Remove "that" where omission is unambiguously correct'
+    tier: context
+    notes: "Requires sentence comprehension to confirm removal doesn't change meaning. Not sweep-eligible."
+
+  "1.13":
+    description: 'Fix "fewer" vs. "less" errors'
+    tier: context
+    notes: "Requires knowing whether the noun is countable. A partial word list could pre-flag likely cases but final call needs reading."
+
+  # ---------------------------------------------------------------------
+  # SECTION 2 — FLAG Rules
+  # ---------------------------------------------------------------------
+
+  "2.1":
+    description: "Ambiguous a/an usage (historic, heroic, herb, etc.)"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+
+  "2.2":
+    description: 'Unnecessary "of the", "just", "even", redundant "to", uncertain "that", highly replaceable words'
+    tier: context
+    style_class: craft
+    highlight_color: cyan
+    notes: "Rule text itself says these need context to avoid over-flagging."
+
+  "2.3":
+    description: "Glue words (in, on, was, for, said, etc.)"
+    tier: context
+    style_class: craft
+    highlight_color: cyan
+    notes: "Rule text explicitly requires context — never a sweep."
+
+  "2.4":
+    description: "Crutch/filler words and overused words"
+    tier: sweep_candidates
+    type: word_list
+    style_class: personal
+    highlight_color: cyan
+    words: ["Seriously","Honestly","Totally","Obviously","Like","Up","About","Just",
+            "Almost","Basically","Actually","Definitely","Literally","Really","Very",
+            "Truly","Essentially","Absolutely","bad","big","good","fine","great",
+            "happy","important","in fact","interesting","kind of","sort of","nice",
+            "quite","sad","went"]
+    always_flag: ["Very","very"]
+    notes: "\"very\" flags unconditionally per rule text; everything else is a located candidate, still reviewed for fit before highlighting."
+
+  "2.5":
+    description: "Dialogue tag issues"
+    tier: mixed
+    notes: "Split by sub-rule — see 2.5a/2.5b below."
+
+  "2.5a":
+    description: 'Literal "he said"/"she said"/"he asked"/"she asked"'
+    tier: sweep_candidates
+    type: word_list
+    style_class: craft
+    words: ["he said", "she said", "he asked", "she asked"]
+    highlight_color: green
+
+  "2.5b":
+    description: 'Unnecessary tags, "as"/"but"/"then" in dialogue tags'
+    tier: context
+    style_class: craft
+    highlight_color: green
+    notes: "\"Unnecessary\" is inherently a judgment call."
+
+  "2.6":
+    description: "Weak sentence constructions"
+    tier: sweep_candidates
+    type: regex
+    style_class: craft
+    highlight_color: green
+    patterns:
+      there_is_are: '\bThere (?:is|are|was|were)\b'
+      future_contraction: "\\b(he'll|she'll|they'll)\\b"
+      suddenly: '\bsuddenly\b'
+      gerund_start: '(?<=[.!?]\s)(?:[A-Z]\w+ing)\b'
+      progressive_past: '\b(?:was|were)\s+\w+ing\b'
+    notes: "Locatable by pattern, but whether it reads as weak vs. intentional pacing needs the close-read — hence candidates, not sweep."
+
+  "2.7":
+    description: "Telling vs. showing (feel/felt/hear/heard/saw/see/smell/taste, could+sense, the [sense] of)"
+    tier: sweep_candidates
+    type: word_list
+    style_class: craft
+    highlight_color: yellow
+    words: ["feel","felt","hear","heard","saw","see","smell","taste",
+            "angrily","believe","consider","hope","hoped","knew","notice","noticed",
+            "pray","realize","realized","recognize","stare","supposed","think",
+            "thought","thinking","wonder"]
+    include_variants: ["ed","ing"]
+    phrase_patterns:
+      could_sense: '\bcould (?:see|hear|smell|taste|feel)\b'
+      the_sense_of: '\bthe (?:sight|sound|smell|feel|taste) of\b'
+
+  "2.8":
+    description: "Overused physical actions and animate body-part constructions"
+    tier: mixed
+
+  "2.8a":
+    description: "nod/smile/grin/sigh (and inflections)"
+    tier: sweep_candidates
+    type: word_list
+    style_class: personal
+    highlight_color: green
+    words: ["nod","nods","nodded","nodding","smile","smiles","smiled","smiling",
+            "grin","grins","grinned","grinning","sigh","sighs","sighed"]
+
+  "2.8b":
+    description: "Animate body-part constructions (e.g. \"her eyes found him\")"
+    tier: context
+    style_class: craft
+    highlight_color: yellow
+    notes: "No fixed vocabulary — needs reading to spot a body part acting independently."
+
+  "2.9":
+    description: "Vague/subjective words"
+    tier: sweep_candidates
+    type: word_list
+    style_class: craft
+    highlight_color: cyan
+    words: ["about","almost","appear","appeared","approximate","approximately","lots",
+            "many","nearly","roughly","seem","seemed","seems","a lot","give or take",
+            "look as if","more or less","odd","strange","repulsive","unsettling",
+            "surprising","queer","exotic","upsetting","uncanny","unusual","weird",
+            "pleasant","beautiful","ugly","delightful","striking"]
+
+  "2.10":
+    description: "Masked verbs (give assistance -> assist)"
+    tier: sweep_candidates
+    type: regex
+    style_class: craft
+    pattern: '\b(?:make|give|achieve|have|reach|take|undertake)\s+\w+(?:ance|edge|ery|ity|ment|sion|tion)\b'
+    highlight_color: green
+    notes: "Real false-positive risk (e.g. \"take a decision\" vs. legitimate noun use) — candidates only."
+
+  "2.11":
+    description: "Profanity"
+    tier: sweep_candidates
+    type: word_list
+    style_class: craft
+    highlight_color: magenta
+    table_ref: "profanity_list.yaml"
+    notes: "Kept external and unlisted here for obvious reasons — populate once, reuse."
+
+  # ---------------------------------------------------------------------
+  # SECTION 3 — CMOS FIX Rules
+  # ---------------------------------------------------------------------
+
+  "3.1":
+    description: "Numbers over one hundred stay in numeral form"
+    tier: sweep
+    type: number_conversion
+    direction: words_to_numeral
+    range: [101, null]
+
+  "3.2":
+    description: "Use en-dash, not hyphen, in numeral ranges"
+    tier: sweep
+    type: regex
+    pattern: '(\d)-(\d)'
+    replacement: '\1–\2'
+    exceptions:
+      - pattern: '\b\w+-\w+\b'
+        reason: "hyphenated compound number words (twenty-two) — must not match, this pattern is digit-only so already excluded"
+
+  "3.3":
+    description: 'Spell out "percent" instead of "%" in narrative prose'
+    tier: sweep
+    type: regex
+    pattern: '(\d+)\s?%'
+    replacement_fn: "numeral_to_word_plus_percent"
+    notes: "Replacement needs the number spelled out too (90% -> ninety percent), so this is number_conversion + text append, not plain substitution."
+
+  "3.4":
+    description: "a.m./p.m. lowercase with periods, no space before"
+    tier: sweep
+    type: regex
+    pattern: '(\d{1,2}:\d{2})\s?(AM|PM|A\.M\.|P\.M\.)'
+    replacement_fn: "normalize_ampm"
+
+  "3.5":
+    description: "Remove hyphen from -ly adverb compound modifiers"
+    tier: sweep
+    type: regex
+    pattern: '\b(\w+ly)-(\w+)\b'
+    replacement: '\1 \2'
+
+  "3.6":
+    description: "Numeral must never begin a sentence — spell it out"
+    tier: sweep_candidates
+    type: regex
+    pattern: '(?<=[.!?]\s)\d+'
+    notes: "Locatable by pattern; whether the spelled-out form reads awkwardly (route to 4.7) needs a look before applying."
+
+  # ---------------------------------------------------------------------
+  # SECTION 4 — CMOS FLAG Rules
+  # ---------------------------------------------------------------------
+
+  "4.1":
+    description: 'Singular possessive of proper nouns ending in "s" — flag only if internally inconsistent'
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+    notes: "House-style decision already made for this manuscript (bare apostrophe) — see Conflicts table in Part Three. Rule may be retired once confirmed."
+
+  "4.2":
+    description: "Compound modifiers before a noun, unclear/inconsistent hyphenation"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+
+  "4.3":
+    description: "Formal titles vs. generic references (capitalization)"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+
+  "4.4":
+    description: "Compass directions vs. recognized regional names"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+
+  "4.5":
+    description: "Inconsistent italicization of foreign/Latin phrases"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+    notes: "Could pre-index every occurrence of a known foreign phrase by exact-string match, then compare formatting — worth revisiting as sweep_candidates once the manuscript's foreign-phrase list is known."
+
+  "4.6":
+    description: "Quotation mark nesting errors"
+    tier: sweep_candidates
+    type: regex
+    style_class: craft
+    highlight_color: magenta
+    pattern: "['‘][^'’]*['’]"
+    notes: "Can locate single-quote dialogue candidates by pattern; confirming it's actually an error (vs. legitimate nested quote) needs a look."
+
+  "4.7":
+    description: "Awkward spelled-out sentence-initial numbers"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+    notes: "Downstream judgment call from 3.6 — inherently subjective ('awkward')."
+
+  "4.8":
+    description: "Inconsistent capitalization of invented deity/pantheon proper nouns"
+    tier: context
+    style_class: craft
+    highlight_color: magenta
+    notes: "Needs a maintained list of in-world proper nouns per manuscript — could become sweep_candidates once that list exists for a given project."

@@ -1,0 +1,17 @@
+# British/Commonwealth -> American spelling. Populate as new instances turn up.
+table:
+  "colour": "color"
+  "colours": "colors"
+  "favour": "favor"
+  "favourite": "favorite"
+  "realise": "realize"
+  "realised": "realized"
+  "recognise": "recognize"
+  "grey": "gray"
+  "travelled": "traveled"
+  "travelling": "traveling"
+  "centre": "center"
+  "theatre": "theater"
+  "defence": "defense"
+  "licence": "license"
+  "practise": "practice"
