@@ -1,12 +1,23 @@
 # License
 
-This repository contains two categories of material, licensed separately:
+This repository uses file-level licensing via SPDX identifiers.
 
-| Content | Location | License |
+The `SPDX-License-Identifier` header in each file is the authoritative statement
+of which license applies to that file.
+
+## Full license texts
+
+- [CC BY 4.0](./LICENSE-DOCS)
+- [Apache License 2.0](./LICENSE-CODE)
+
+## Repository-level guidance
+
+Most files in this repository follow these patterns:
+
+| Content | Typical locations | Typical license |
 | --- | --- | --- |
-| Framework text, reference documents, internal docs, and archived conversations | `framework/`, `reference/`, `docs/`, `archive/` | [CC BY 4.0](./LICENSE-DOCS) |
-| Skill implementation code (scripts, configuration) | `skills/` | [Apache License 2.0](./LICENSE-CODE) |
+| Framework and documentation text | `framework/`, `docs/`, `archive/`, most `.md` files | [CC BY 4.0](./LICENSE-DOCS) |
+| Code, scripts, and machine-readable data | `skills/`, `reference/data/`, most `.py` and `.yaml` files | [Apache License 2.0](./LICENSE-CODE) |
 
-See the linked files for full license text. Individual files also carry an
-`SPDX-License-Identifier` comment indicating which license applies, so the
-correct license can be determined from any single file in isolation.
+These patterns are guidance only. If there is ever a conflict between this file
+and a file header, the file header SPDX identifier governs.

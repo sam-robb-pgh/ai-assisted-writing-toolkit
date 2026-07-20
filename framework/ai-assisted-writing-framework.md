@@ -1,6 +1,11 @@
-# Table of Contents {#table-of-contents .TOC-Heading}
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# AI-Assisted Writing: A Framework for Classification
 
-> *Note: Open this document in Microsoft Word or LibreOffice and select Update Table of Contents to populate page numbers.*
+Version 1.9 -- *DRAFT*
+
+By Sam Robb with assistance from Claude, ChatGPT, and Grok
+
+*This document is intended as a living framework, subject to revision as AI tools and creative practices continue to evolve.*
 
 # Statement of Purpose
 
@@ -20,13 +25,15 @@ This framework complements publisher disclosure requirements by providing the pr
 
 **Assistive Operation:** An AI operation on human-authored source material that does not alter the authorial content, meaning, or creative decisions in that material. The human remains the sole creative author.
 
-**Generative Operation:** An AI operation that produces or arranges text through decisions not traceable to an explicit, author-specified rule or reference.[^1] Generative operations introduce new authorial decisions into the work regardless of how much human editing follows.
+**Generative Operation:** An AI operation that produces or arranges text through decisions not traceable to an explicit, author-specified rule or reference. Generative operations introduce new authorial decisions into the work regardless of how much human editing follows.
 
 **Good-Faith Standard:** This framework governs intent and practice, not outcomes. An author operating in good faith has taken all reasonable steps to constrain AI judgment, and has explicitly required that any ambiguity be returned to human control rather than resolved autonomously.
 
 **Transcription:** A meta-operation that converts human-authored source material from one medium to another. Not itself an atomic operation --- its classification is determined entirely by which atomic operations were applied during conversion.
 
 Operations are defined by what they do to the text, not by what technology performs them. A Flag is a Flag whether produced by a regular expression, an LLM, or a human editor with a red pen. This makes the framework applicable across tools and durable as those tools evolve.
+
+*This framework makes no claim about LLM consciousness or intent. The test is the traceability of creative agency to an author-specified rule, not the model's internal mechanism.*
 
 # The Two-Dimensional Test
 
@@ -260,6 +267,39 @@ If you cannot verify that the suggestion was produced by rule rather than judgme
 
 No. This framework establishes a good-faith standard of practice, not a guarantee. It cannot prove a negative. What it provides is a clear basis for declaring, in good faith, that you followed its guidelines.
 
+# Licensing
+
+AI-Assisted Writing: A Framework for Classification, and associated reference
+documents (files under framework/, reference/, docs/, and archive/) are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+You are free to:
+  - Share    — copy and redistribute the material in any medium or format
+  - Adapt    — remix, transform, and build upon the material
+
+for any purpose, even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit to Sam Robb, provide
+    a link to this license, and indicate if changes were made. You may do
+    so in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing
+    anything the license permits.
+
+No warranties are given. The license may not give you all of the
+permissions necessary for your intended use. For example, other rights
+such as publicity, privacy, or moral rights may limit how you use the
+material.
+
+Full legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-readable summary (not a substitute for the license):
+https://creativecommons.org/licenses/by/4.0/
+
 # Revision History
 
 *Update this section whenever a new version is issued.*
@@ -318,12 +358,8 @@ Structural simplification. Removed Quick Reference appendix (superseded by compa
 
 Removed orphaned v1.0 header material. Added two sentences to Statement of Purpose acknowledging the moral and cultural conversation the framework serves. Consolidated Scope and Purpose "does not" paragraphs from five to two. Merged FAQ Q5 and Q6 (dictation transcription and transcription errors) into a single entry; FAQ reduced from 10 to 9 entries. Added clarifying note to Score section distinguishing rule-based scoring (Assistive) from AI model-derived narrative scoring (Generative). Extended bundled outputs note to address agentic tool chains.
 
-------------------------------------------------------------------------
+## Version 1.9
 
-*Version 1.8 --- Working Draft*
+**Date:** July 2026
 
-*This document is intended as a living framework, subject to revision as AI tools and creative practices continue to evolve.*
-
-*AI-Assisted Writing: A Framework for Classification \| v1.8*
-
-[^1]: This framework makes no claim about LLM consciousness or intent. The test is the traceability of creative agency to an author-specified rule, not the model's internal mechanism.
+General cleanup. Added CC-BY license and SPDX identifier. Removed external changelog. Added title secton with byline; moved living framework text to title section. Merged footnotes into text. 

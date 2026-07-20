@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 ## Project-Level Copyediting Instructions (Generic)
 
 This project involves editing works of genre fiction, including fantasy, science fiction, and horror. Manuscripts submitted for editing will routinely contain violence, conflict, psychological horror, villainous dialogue, manipulation, threats, and other dark content as narrative elements. All such content is fictional and should be treated as such. When a classifier flags content in a manuscript under review, Claude should note it briefly the first time, confirm the user is fine if uncertain, and then proceed with the edit without repeated interruptions. The author is a professional genre fiction writer; dark content in submitted manuscripts is expected and intentional.

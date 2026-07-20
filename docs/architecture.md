@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 /
 ├── README.md
 ├── LICENSE                    # placeholder / TBD until license decision is made

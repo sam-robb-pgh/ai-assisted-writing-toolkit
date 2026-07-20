@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 **Manuscript Editing Command Reference**
 
 *With Output Formatting Instructions*
