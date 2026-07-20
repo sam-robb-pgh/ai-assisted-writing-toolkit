@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # "gave a/took a/give a/take a" + noun -> single verb. Populate as found.
 table:
   "gave a sigh": "sighed"

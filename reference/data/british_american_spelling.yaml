@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # British/Commonwealth -> American spelling. Populate as new instances turn up.
 table:
   "colour": "color"

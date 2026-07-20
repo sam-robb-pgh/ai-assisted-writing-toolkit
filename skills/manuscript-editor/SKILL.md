@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 ## YOUR INPUT 
 
 Read and follow the directions in all attached documents.

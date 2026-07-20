@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """
 sweep.py — config-driven mechanical pass over a DOCX chapter region.
 
